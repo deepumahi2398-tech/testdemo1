@@ -1,1 +1,936 @@
-this is the html page for github
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git & GitHub - Complete Visual Guide</title>
+
+<style>
+:root {
+    --primary: #f16a3b;
+    --blue: #2864dc;
+    --green: #15966b;
+    --purple: #7653c8;
+    --dark: #182230;
+    --gray: #667085;
+    --border: #e7eaf0;
+    --light: #f8f9fc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: white;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 25px;
+}
+
+header {
+    padding: 65px 0 45px;
+    border-bottom: 1px solid var(--border);
+}
+
+.tagline {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 72px);
+    line-height: 1.1;
+    margin: 15px 0;
+    letter-spacing: -3px;
+}
+
+h1 span {
+    color: var(--primary);
+}
+
+.subtitle {
+    color: var(--gray);
+    max-width: 750px;
+    font-size: 18px;
+}
+
+section {
+    padding: 45px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.section-desc {
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    background: white;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.06);
+}
+
+.git-card {
+    border-top: 4px solid var(--primary);
+}
+
+.github-card {
+    border-top: 4px solid var(--blue);
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--gray);
+}
+
+.highlight {
+    background: #fff4ef;
+    color: #9c4629;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+/* Workflow */
+
+.workflow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    align-items: stretch;
+}
+
+.workflow-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 10px;
+    text-align: center;
+    position: relative;
+    background: white;
+}
+
+.workflow-card:not(:last-child)::after {
+    content: "➜";
+    position: absolute;
+    right: -19px;
+    top: 40%;
+    color: #a0a7b4;
+    font-size: 20px;
+    z-index: 1;
+}
+
+.circle {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff0e9;
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.workflow-card h3 {
+    font-size: 16px;
+}
+
+.workflow-card p {
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* Diagram */
+
+.diagram {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.diagram-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.diagram-box {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    min-width: 145px;
+}
+
+.diagram-box strong {
+    display: block;
+    font-size: 15px;
+}
+
+.diagram-box small {
+    color: var(--gray);
+}
+
+.arrow {
+    font-size: 25px;
+    color: var(--gray);
+}
+
+/* Terminal */
+
+.terminal {
+    background: #151b28;
+    color: #e8edf7;
+    border-radius: 15px;
+    padding: 25px;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.terminal-header {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #f16a3b;
+}
+
+.dot:nth-child(2) {
+    background: #f0bd4c;
+}
+
+.dot:nth-child(3) {
+    background: #38b77b;
+}
+
+.terminal pre {
+    white-space: pre-wrap;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.command {
+    color: #91d5ff;
+}
+
+.comment {
+    color: #8995a8;
+}
+
+/* Tables */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: #f7f8fb;
+}
+
+td code {
+    color: #d45b34;
+    font-weight: bold;
+}
+
+/* Branching */
+
+.branch-box {
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+.branch-box svg {
+    width: 100%;
+    min-width: 400px;
+    height: auto;
+}
+
+.glossary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.term {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.term h3 {
+    font-size: 17px;
+}
+
+.term p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.tip {
+    background: #edfaf3;
+    color: #226647;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 0;
+    color: var(--gray);
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workflow {
+        grid-template-columns: 1fr;
+    }
+
+    .workflow-card:not(:last-child)::after {
+        content: "↓";
+        right: 50%;
+        top: auto;
+        bottom: -25px;
+    }
+
+    .glossary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 450px) {
+    .glossary {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+
+<header>
+    <div class="tagline">Developer Learning Series</div>
+
+    <h1>Git <span>&</span> GitHub</h1>
+
+    <p class="subtitle">
+        A complete visual guide to understanding version control,
+        managing source code, collaborating with developers,
+        and using GitHub in real-world DevOps projects.
+    </p>
+</header>
+
+<!-- SECTION 1 -->
+
+<section>
+
+<h2 class="section-title">01. What are Git and GitHub?</h2>
+
+<p class="section-desc">
+Understand the difference between these two important tools.
+</p>
+
+<div class="grid">
+
+    <div class="card git-card">
+        <div class="icon">🔧</div>
+        <h3>Git</h3>
+        <p>
+            Git is a distributed version control system.
+            It tracks every change made to your source code
+            and maintains a history of your project.
+        </p>
+        <br>
+        <strong>Where does it work?</strong>
+        <p>On your local computer and across connected repositories.</p>
+    </div>
+
+    <div class="card github-card">
+        <div class="icon">☁️</div>
+        <h3>GitHub</h3>
+        <p>
+            GitHub is a cloud-based platform that hosts Git repositories.
+            It allows developers to share code, collaborate,
+            review changes and manage projects.
+        </p>
+        <br>
+        <strong>Where does it work?</strong>
+        <p>Online through GitHub's website and Git interfaces.</p>
+    </div>
+
+</div>
+
+<div class="highlight">
+    <strong>Remember:</strong> Git is the tool that tracks code changes.
+    GitHub is a platform where Git repositories can be hosted and shared.
+</div>
+
+</section>
+
+<!-- SECTION 2 -->
+
+<section>
+
+<h2 class="section-title">02. Why do developers use Git?</h2>
+
+<p class="section-desc">
+Imagine working on a project with multiple developers.
+Git helps manage all the changes safely.
+</p>
+
+<div class="grid">
+
+    <div class="card">
+        <div class="icon">🕒</div>
+        <h3>Version History</h3>
+        <p>See what changed, when it changed and who committed it.</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">↩️</div>
+        <h3>Rollback Changes</h3>
+        <p>Recover previous versions when something goes wrong.</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">🌿</div>
+        <h3>Branching</h3>
+        <p>Develop new features without affecting the main code.</p>
+    </div>
+
+    <div class="card">
+        <div class="icon">👥</div>
+        <h3>Team Collaboration</h3>
+        <p>Multiple developers can contribute to the same project.</p>
+    </div>
+
+</div>
+
+</section>
+
+<!-- SECTION 3 -->
+
+<section>
+
+<h2 class="section-title">03. How Git works internally</h2>
+
+<p class="section-desc">
+Git uses three important areas to manage your code.
+</p>
+
+<div class="diagram">
+
+    <div class="diagram-row">
+
+        <div class="diagram-box" style="border-color:#f16a3b">
+            <strong>Working Directory</strong>
+            <small>Your project files</small>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="diagram-box" style="border-color:#2864dc">
+            <strong>Staging Area</strong>
+            <small>Changes ready to commit</small>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="diagram-box" style="border-color:#15966b">
+            <strong>Local Repository</strong>
+            <small>Committed history</small>
+        </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:25px;color:#667085">
+        git add → git commit
+    </p>
+
+</div>
+
+<div class="tip">
+    <strong>Important:</strong> The .git folder stores your local Git
+    repository information, including commit history and configuration.
+    It is a hidden folder, not a normal file.
+</div>
+
+</section>
+
+<!-- SECTION 4 -->
+
+<section>
+
+<h2 class="section-title">04. Complete Git workflow</h2>
+
+<p class="section-desc">
+The typical process developers follow every day.
+</p>
+
+<div class="workflow">
+
+    <div class="workflow-card">
+        <div class="circle">1</div>
+        <h3>Initialize</h3>
+        <p>git init</p>
+        <p>Create repository</p>
+    </div>
+
+    <div class="workflow-card">
+        <div class="circle">2</div>
+        <h3>Stage</h3>
+        <p>git add .</p>
+        <p>Prepare changes</p>
+    </div>
+
+    <div class="workflow-card">
+        <div class="circle">3</div>
+        <h3>Commit</h3>
+        <p>git commit</p>
+        <p>Save snapshot</p>
+    </div>
+
+    <div class="workflow-card">
+        <div class="circle">4</div>
+        <h3>Push</h3>
+        <p>git push</p>
+        <p>Upload commits</p>
+    </div>
+
+    <div class="workflow-card">
+        <div class="circle">5</div>
+        <h3>GitHub</h3>
+        <p>Remote repo</p>
+        <p>Share your code</p>
+    </div>
+
+</div>
+
+</section>
+
+<!-- SECTION 5 -->
+
+<section>
+
+<h2 class="section-title">05. Essential Git commands</h2>
+
+<p class="section-desc">
+Practice these commands in your VS Code terminal.
+</p>
+
+<div class="terminal">
+
+    <div class="terminal-header">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+<pre>
+<span class="comment"># 1. Initialize Git repository</span>
+<span class="command">git init</span>
+
+<span class="comment"># 2. Check repository status</span>
+<span class="command">git status</span>
+
+<span class="comment"># 3. Add all files to staging</span>
+<span class="command">git add .</span>
+
+<span class="comment"># 4. Commit your changes</span>
+<span class="command">git commit -m "Initial commit"</span>
+
+<span class="comment"># 5. View commit history</span>
+<span class="command">git log --oneline</span>
+
+<span class="comment"># 6. Check configured remote repository</span>
+<span class="command">git remote -v</span>
+
+<span class="comment"># 7. Connect local project to GitHub</span>
+<span class="command">git remote add origin https://github.com/username/project.git</span>
+
+<span class="comment"># 8. Rename current branch to main</span>
+<span class="command">git branch -M main</span>
+
+<span class="comment"># 9. Push code to GitHub</span>
+<span class="command">git push -u origin main</span>
+
+<span class="comment"># 10. Get latest changes from GitHub</span>
+<span class="command">git pull origin main</span>
+
+<span class="comment"># 11. Clone an existing repository</span>
+<span class="command">git clone https://github.com/username/project.git</span>
+</pre>
+
+</div>
+
+</section>
+
+<!-- SECTION 6 -->
+
+<section>
+
+<h2 class="section-title">06. Git Branching</h2>
+
+<p class="section-desc">
+Branches allow different developers to work on separate features.
+</p>
+
+<div class="branch-box">
+
+<svg viewBox="0 0 700 280" role="img"
+aria-label="Git branching diagram">
+
+    <line x1="60" y1="80" x2="640" y2="80"
+    stroke="#2864dc" stroke-width="4"/>
+
+    <path d="M180 80 Q230 80 260 150 L520 150"
+    fill="none" stroke="#f16a3b" stroke-width="4"/>
+
+    <path d="M520 150 Q570 150 600 80"
+    fill="none" stroke="#15966b" stroke-width="4"/>
+
+    <g fill="#2864dc">
+        <circle cx="60" cy="80" r="9"/>
+        <circle cx="180" cy="80" r="9"/>
+        <circle cx="400" cy="80" r="9"/>
+        <circle cx="640" cy="80" r="9"/>
+    </g>
+
+    <g fill="#f16a3b">
+        <circle cx="260" cy="150" r="9"/>
+        <circle cx="390" cy="150" r="9"/>
+        <circle cx="520" cy="150" r="9"/>
+    </g>
+
+    <g font-size="14" fill="#182230" font-weight="bold">
+        <text x="60" y="45">Main</text>
+        <text x="260" y="185">Feature branch</text>
+        <text x="600" y="45">Merge</text>
+    </g>
+
+    <g font-size="12" fill="#667085">
+        <text x="45" y="110">Commit 1</text>
+        <text x="155" y="110">Commit 2</text>
+        <text x="370" y="110">Commit 3</text>
+        <text x="610" y="110">Commit 4</text>
+    </g>
+
+</svg>
+
+</div>
+
+<div class="terminal">
+
+<pre>
+<span class="comment"># Create a feature branch</span>
+<span class="command">git branch feature-login</span>
+
+<span class="comment"># Switch to the feature branch</span>
+<span class="command">git switch feature-login</span>
+
+<span class="comment"># Make changes and commit</span>
+<span class="command">git add .</span>
+<span class="command">git commit -m "Add login feature"</span>
+
+<span class="comment"># Switch to main</span>
+<span class="command">git switch main</span>
+
+<span class="comment"># Merge feature branch into main</span>
+<span class="command">git merge feature-login</span>
+
+<span class="comment"># Delete the merged local branch</span>
+<span class="command">git branch -d feature-login</span>
+</pre>
+
+</div>
+
+</section>
+
+<!-- SECTION 7 -->
+
+<section>
+
+<h2 class="section-title">07. Git vs GitHub terminology</h2>
+
+<p class="section-desc">
+Understand the most commonly used terms.
+</p>
+
+<table>
+
+<thead>
+<tr>
+    <th>Term</th>
+    <th>Meaning</th>
+    <th>Example</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+    <td><strong>Repository</strong></td>
+    <td>Project tracked by Git</td>
+    <td>gitdemo</td>
+</tr>
+
+<tr>
+    <td><strong>Commit</strong></td>
+    <td>Saved snapshot of changes</td>
+    <td>Initial commit</td>
+</tr>
+
+<tr>
+    <td><strong>Branch</strong></td>
+    <td>Separate development line</td>
+    <td>feature-login</td>
+</tr>
+
+<tr>
+    <td><strong>Remote</strong></td>
+    <td>Repository hosted elsewhere</td>
+    <td>origin</td>
+</tr>
+
+<tr>
+    <td><strong>Push</strong></td>
+    <td>Upload local commits</td>
+    <td>git push</td>
+</tr>
+
+<tr>
+    <td><strong>Pull</strong></td>
+    <td>Fetch and integrate remote changes</td>
+    <td>git pull</td>
+</tr>
+
+<tr>
+    <td><strong>Clone</strong></td>
+    <td>Copy a remote repository locally</td>
+    <td>git clone</td>
+</tr>
+
+<tr>
+    <td><strong>Pull Request</strong></td>
+    <td>Propose changes for review and merging</td>
+    <td>GitHub PR</td>
+</tr>
+
+<tr>
+    <td><strong>Merge</strong></td>
+    <td>Integrate one branch into another</td>
+    <td>git merge</td>
+</tr>
+
+</tbody>
+</table>
+
+</section>
+
+<!-- SECTION 8 -->
+
+<section>
+
+<h2 class="section-title">08. Real-world team workflow</h2>
+
+<p class="section-desc">
+How developers typically collaborate using GitHub.
+</p>
+
+<div class="diagram">
+
+    <div class="diagram-row">
+
+        <div class="diagram-box">
+            <strong>Developer A</strong>
+            <small>Writes code</small>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="diagram-box">
+            <strong>Feature Branch</strong>
+            <small>Push changes</small>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;font-size:25px;color:#667085;margin:15px">
+        ↓
+    </div>
+
+    <div class="diagram-row">
+
+        <div class="diagram-box" style="border-color:#2864dc">
+            <strong>Pull Request</strong>
+            <small>Submit for review</small>
+        </div>
+
+        <div class="arrow">→</div>
+
+        <div class="diagram-box" style="border-color:#15966b">
+            <strong>Code Review</strong>
+            <small>Team approval</small>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;font-size:25px;color:#667085;margin:15px">
+        ↓
+    </div>
+
+    <div class="diagram-row">
+
+        <div class="diagram-box" style="border-color:#15966b">
+            <strong>Main Branch</strong>
+            <small>Changes merged</small>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- SECTION 9 -->
+
+<section>
+
+<h2 class="section-title">09. Important concepts to remember</h2>
+
+<div class="glossary">
+
+    <div class="term">
+        <h3>Working Directory</h3>
+        <p>Where you edit and create project files.</p>
+    </div>
+
+    <div class="term">
+        <h3>Staging Area</h3>
+        <p>Where selected changes wait before committing.</p>
+    </div>
+
+    <div class="term">
+        <h3>Local Repository</h3>
+        <p>Your local Git history stored in the .git folder.</p>
+    </div>
+
+    <div class="term">
+        <h3>Remote Repository</h3>
+        <p>A repository hosted on GitHub or another server.</p>
+    </div>
+
+    <div class="term">
+        <h3>Origin</h3>
+        <p>The conventional name for the default remote.</p>
+    </div>
+
+    <div class="term">
+        <h3>HEAD</h3>
+        <p>A reference to your current checked-out commit.</p>
+    </div>
+
+</div>
+
+<div class="tip">
+    <strong>DevOps tip:</strong>
+    Git and GitHub are foundational skills for CI/CD.
+    Tools such as Jenkins and GitHub Actions use repositories
+    to trigger automated build and deployment pipelines.
+</div>
+
+</section>
+
+<footer>
+
+    <h3>Keep Practising. Keep Building. 🚀</h3>
+
+    <p>
+        Git & GitHub Visual Learning Guide |
+        Designed for Beginner DevOps Engineers
+    </p>
+
+</footer>
+
+</div>
+
+</body>
+</html>

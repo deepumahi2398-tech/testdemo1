@@ -1,0 +1,123 @@
+/* Clean, responsive baseline for the index page */
+:root {
+	color-scheme: light;
+	font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: #1f2937;
+	background: #f5f7fb;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	line-height: 1.6;
+	background: radial-gradient(ellipse at top, #e9f0ff 0, #f5f7fb 52%, #f8fafc 100%);
+}
+
+main {
+	width: min(100% - 2rem, 1100px);
+	margin: 0 auto;
+	padding: clamp(2.5rem, 8vw, 6rem) 0;
+}
+
+h1,
+h2,
+h3 {
+	color: #111827;
+	line-height: 1.2;
+	letter-spacing: -0.035em;
+}
+
+h1 {
+	margin: 0 0 1rem;
+	font-size: clamp(2.25rem, 6vw, 4rem);
+}
+
+h2 {
+	margin: 2.5rem 0 1rem;
+	font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+p {
+	color: #596579;
+}
+
+a {
+	color: #4f46e5;
+	text-decoration: none;
+	text-underline-offset: 0.2em;
+	transition: color 160ms ease;
+}
+
+a:hover {
+	color: #3730a3;
+	text-decoration: underline;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+button,
+input[type="submit"] {
+	padding: 0.7rem 1.1rem;
+	border: 0;
+	border-radius: 0.65rem;
+	color: #fff;
+	background: #4f46e5;
+	box-shadow: 0 5px 14px rgb(79 70 229 / 20%);
+	cursor: pointer;
+	transition: background 160ms ease, transform 160ms ease;
+}
+
+button:hover,
+input[type="submit"]:hover {
+	background: #4338ca;
+	transform: translateY(-1px);
+}
+
+input,
+select,
+textarea {
+	max-width: 100%;
+	padding: 0.7rem 0.85rem;
+	border: 1px solid #d8deea;
+	border-radius: 0.6rem;
+	color: #1f2937;
+	background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+	outline: 3px solid rgb(99 102 241 / 35%);
+	outline-offset: 2px;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: 0.9rem;
+}
+
+@media (max-width: 600px) {
+	main {
+		width: min(100% - 1.25rem, 1100px);
+	}
+}
